@@ -211,3 +211,19 @@ refactor(app): remove redundant session index
 style(client): format RemoteServiceClient.cpp
 test(config): reject negative connection retry delays
 ```
+
+## Committing
+
+Pass multi-line messages through a quoted heredoc so the shell expands nothing (`$`, backticks,
+apostrophes are safe):
+
+```bash
+git commit -F - <<'MSG'
+type(scope): summary
+
+Body paragraph.
+MSG
+```
+
+The closing `MSG` must be alone on its line with no indentation or trailing spaces. Without a
+POSIX shell, write the message to a file and use `git commit -F <file>`.
