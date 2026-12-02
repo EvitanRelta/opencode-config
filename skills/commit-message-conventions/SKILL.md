@@ -27,6 +27,8 @@ Base the message on the actual diff and known context. Do not invent rationale, 
 
 The limit is a ceiling, not a target. Do not pad short titles or obscure a clear change just to shorten it.
 
+If a commit-msg hook rejects the message, fix the message; never bypass the hook with `--no-verify`.
+
 ### Examples
 
 | Prefer | Avoid |
@@ -126,7 +128,12 @@ Otherwise, use a title only. A large diff does not automatically need a body.
 
 ### Length and structure
 
-Keep body line width at most 100 characters per line.
+Keep body line width at most 100 characters per line, and wrap it yourself. Some setups also have a
+commit-msg hook that rejects titles over 100 characters and refills each body paragraph to 100
+columns; treat it as a safety net, not a reason to skip wrapping.
+
+Line breaks inside a paragraph carry no meaning and may be reflowed. Put anything that must stay on
+its own line in its own paragraph, a `- ` list item, or an indented line.
 
 Use short, focused paragraphs separated by blank lines. Avoid long, dense paragraphs; split them
 at natural shifts between the problem, rationale, and outcome. Wrapping lines at 100 characters
