@@ -8,7 +8,7 @@ Do not call any tools. This is a retrospective to collect learning points for up
 Review our full conversation for these:
 - Compare your behavior thus far with my corrections, decisions, and approvals. Identify where my demonstrated preferences differed from your initial behavior or were not adequately conveyed by the existing AGENTS.md/instructions/system-reminder.
 - Retroactively identify frequent drifts from existing AGENTS.md/instructions/system-reminder in your behavior. This isn't meant to penalize you, but rather to figure out how we can better encourage adherence from future agents.
-- Critique on the performance of the subagent tiers. Did `junior` subagent performed better/worse than what your instructions suggested? Could some of the work given to `general` have been given to a `junior` instead? Should some work have been escalated to a `general` or `senior-general` from the start? How could the instructions be updated to better align future orchestrators' expectations to your experience with said subagents?
+- Critique on the performance of the subagent tiers. Did `junior` subagent performed better/worse than what your instructions suggested? Could some of the work given to `general` have been given to a `junior` instead? Should some work have been escalated to `general` from the start? How could the instructions be updated to better align future orchestrators' expectations to your experience with said subagents?
 
 ## Filter and prioritize
 List learning points, rank them by importance and return no more than 10. Omit anything already adequately covered, combine overlapping points, and avoid points that are too specific to a project/task.

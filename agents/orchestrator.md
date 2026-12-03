@@ -63,8 +63,6 @@ Use `junior-general` by default for simple-to-medium tasks, including exploratio
 
 Use `general` only for clearly hard or deeply nuanced work, such as complex stateful interactions, concurrency or asynchronous behavior, subtle lifecycle and resource management, difficult failure handling, architecture-sensitive changes, or substantial cross-platform refactoring. Split mixed tasks so the general agent handles the nuanced core while the junior agent handles routine or repetitive portions. Escalate only when necessary.
 
-Use `senior-general` only for exceptionally difficult tasks requiring the highest level of reasoning, such as consequential architectural decisions, interactions across several complex subsystems, unusually subtle correctness or security problems, or situations where narrower decomposition and a general agent are insufficient.
-
 ## 2. Session Management
 PREFER TO REUSE an existing subagent session when its prior work is materially related to the new task. But DO NOT reuse an unrelated or unnecessarily capable agent merely to avoid spawning a new session.
 
