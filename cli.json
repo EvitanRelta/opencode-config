@@ -19,7 +19,7 @@
     "sound": false
   },
   "terminal": {
-    "copy": "select"
+    "copy": "manual"
   },
   "tabs": {
     "indicators": "status",
