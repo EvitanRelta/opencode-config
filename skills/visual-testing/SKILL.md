@@ -28,6 +28,9 @@ Then view the PNGs with the read tool. Defaults: display 99, 1600x900.
 - The display lives only for that one command, so put a whole test or exploration step in one
   call. Apps still running when it ends die with the display (some abort with
   "terminate called..."), so quit them first if their shutdown matters.
+- To mark test steps in the app's log, start the app with `>>`
+  (e.g. `: > $L; ./app >> $L 2>&1 &`), then `echo "--- step" >> $L`. With `>` the app's
+  writes overwrite the markers.
 - Several agents at once: give each its own `-n`. vt-run refuses a display that is in use.
 - An empty WID while the app runs means the window went to the real desktop: kill the app.
 - On WSL the first Qt start can take several seconds; `search --sync` waits for it.
@@ -52,11 +55,13 @@ vt-run already handles these WSL quirks. Without it:
 - Wheel: `click 4` (up) or `click 5` (down), one notch each. Right click: `click 3`.
   Double click: `click --repeat 2 --delay 100 1`. Qt's double-click limit is 400 ms.
 - Key names include `shift+d`, `ctrl+s`, `Tab`, `Delete`, `Right` and `space`.
-- To hold a key, `keydown d; sleep 2; keyup d` auto-repeats (after 660 ms, 25 per second). For
-  an exact count, use `key --repeat N --delay MS d`.
+- To hold a key, `keydown d; sleep 2; keyup d` auto-repeats (after 660 ms, 25 per second).
+  Modifier keys (Shift, Ctrl, Alt) don't, as on a real X11 desktop. For an exact count, use
+  `key --repeat N --delay MS d`.
 - Keys go to the newest window. To target another, use `windowfocus WID` or
   `key --window WID`. `windowactivate` always fails here; `windowsize`, `windowmove` and
   `windowraise` work.
+- Focus loss: `windowunmap WID`, then `windowmap WID; windowfocus WID` to get focus back.
 - With `QT_SCALE_FACTOR=2`, xdotool uses real pixels and the app reports half those values.
 
 ## Screenshots and video
